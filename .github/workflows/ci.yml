@@ -1,0 +1,39 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      MIGRATION_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sofi_test
+      DATABASE_URL: postgres://app_backend:app_backend@localhost:5432/sofi_test
+      ADMIN_DATABASE_URL: postgres://app_admin:app_admin@localhost:5432/sofi_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm check:env
+      - name: Base de pruebas
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -c "create database sofi_test"
+          pnpm db:migrate
+          PGPASSWORD=postgres psql -h localhost -U postgres -d sofi_test \
+            -c "alter role app_backend password 'app_backend'; alter role app_admin password 'app_admin';"
+      - run: pnpm test

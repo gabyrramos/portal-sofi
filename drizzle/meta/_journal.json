@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797356887617,
+      "tag": "0000_esquema_base",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797356889013,
+      "tag": "0001_seguridad_y_agenda",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797356920765,
+      "tag": "0002_datos_globales",
+      "breakpoints": true
+    }
+  ]
+}
