@@ -106,10 +106,13 @@ do $$ begin
   -- Si el rol de migraciones no es superusuario, necesita ser miembro de app_admin para cederle las funciones.
   execute format('grant app_admin to %I', current_user);
 end $$;
+-- Cambiar el dueño de una función exige CREATE sobre el esquema (se devuelve justo después).
+grant create on schema core to app_admin;
 alter function core.negocio_por_slug(text) owner to app_admin;
 alter function core.negocio_por_host(text) owner to app_admin;
 alter function core.negocio_por_phone_number_id(text) owner to app_admin;
 alter function core.negocio_de_usuario(uuid) owner to app_admin;
+revoke create on schema core from app_admin;
 revoke all on function core.negocio_por_slug(text), core.negocio_por_host(text),
   core.negocio_por_phone_number_id(text), core.negocio_de_usuario(uuid) from public;
 grant execute on function core.negocio_por_slug(text), core.negocio_por_host(text),

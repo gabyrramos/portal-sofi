@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 
-const base = process.env.DATABASE_URL ?? "postgres://app_backend:app_backend@localhost:54329/sofi_dev";
-const admin = process.env.ADMIN_DATABASE_URL ?? "postgres://app_admin:app_admin@localhost:54329/sofi_dev";
+const base = process.env.DATABASE_URL ?? "postgres://app_backend:app_backend@localhost:54322/sofi_dev";
+const admin = process.env.ADMIN_DATABASE_URL ?? "postgres://app_admin:app_admin@localhost:54322/sofi_dev";
 process.env.DATABASE_URL = base;
 process.env.ADMIN_DATABASE_URL = admin;
 

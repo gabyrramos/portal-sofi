@@ -22,15 +22,16 @@ Reglas de capas (se comprueban con `pnpm lint`): controller → service → repo
 
 ## Base de datos local
 
-Hace falta un Postgres 17 accesible (Supabase CLI con Docker, o uno local).
+Necesitas Docker Desktop corriendo. Supabase local (solo Postgres, Auth, Storage y Realtime; Data API y Studio apagados) arranca con la CLI del proyecto.
 
 ```bash
 cp .env.example .env.local
-pnpm db:reset      # recrea sofi_dev, aplica migraciones y fija contraseñas de los roles (solo local)
-pnpm test          # tests de integración contra esa base
+pnpm supabase:start   # primera vez descarga imágenes (~2 GB)
+pnpm db:reset         # recrea sofi_dev, aplica migraciones y fija contraseñas de los roles (solo local)
+pnpm test             # tests de integración contra esa base
 ```
 
-`scripts/db-local.sh` usa por defecto el puerto 54329; cámbialo con `PGPORT`.
+La base queda en `127.0.0.1:54322` (usuario `postgres`). Para apagar todo: `pnpm supabase:stop`.
 
 Tres roles, tres conexiones:
 
@@ -44,4 +45,4 @@ Todo acceso a datos de un negocio pasa por `withTenant(ctx, tx => …)`, que fij
 
 ## Scripts
 
-`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:reset`
+`pnpm dev` · `pnpm supabase:start` · `pnpm supabase:stop` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:reset`
